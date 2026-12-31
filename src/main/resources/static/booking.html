@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DJ Mahadev | Booking Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080f20;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #101b34;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #29395b;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #f5c542;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .header-right {
+            color: #b8c5df;
+            font-size: 14px;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 45px 6%;
+            background: linear-gradient(110deg, #101c3c, #172b54);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #f5c542;
+        }
+
+        .hero p {
+            color: #c5d0e5;
+            line-height: 1.7;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 18px;
+            background: #f5c542;
+            color: #101b34;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .hero-icon {
+            font-size: 95px;
+        }
+
+        /* MAIN DASHBOARD */
+
+        .dashboard {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #121e37;
+            padding: 22px;
+            border: 1px solid #263858;
+            border-radius: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #9cacc9;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 19px;
+            font-weight: bold;
+            color: #f5c542;
+        }
+
+        /* BOOKING PANEL */
+
+        .booking-panel {
+            background: #121e37;
+            border: 1px solid #293a5c;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .panel-heading {
+            margin-bottom: 28px;
+            border-bottom: 1px solid #293a5c;
+            padding-bottom: 18px;
+        }
+
+        .panel-heading h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .panel-heading p {
+            color: #9cacc9;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #dce5f5;
+        }
+
+        .required {
+            color: #ff6666;
+        }
+
+        .optional {
+            color: #55d69e;
+            font-size: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #0b1429;
+            border: 1px solid #344565;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #f5c542;
+        }
+
+        input::placeholder {
+            color: #7888a6;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #f5c542;
+            color: #101b34;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #ffdb70;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* RESULT */
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        .success {
+            display: block !important;
+            background: #123b30;
+            border: 1px solid #36bd8b;
+            color: #8af0c2;
+        }
+
+        .failed {
+            display: block !important;
+            background: #431e29;
+            border: 1px solid #e56b7c;
+            color: #ffabb5;
+        }
+
+        .booking-details {
+            text-align: left;
+            line-height: 2;
+            margin-top: 18px;
+            color: white;
+            border-top: 1px solid #ffffff30;
+            padding-top: 15px;
+        }
+
+        .another-btn {
+            display: none;
+            width: 100%;
+            padding: 14px;
+            background: #f5c542;
+            color: #101b34;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #8796b2;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 650px) {
+
+            .hero {
+                padding: 35px 20px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .booking-panel {
+                padding: 20px;
+            }
+
+            .header {
+                padding: 18px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .header-right {
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+        DJ <span>MAHADEV</span>
+    </div>
+
+    <div class="header-right">
+        SARSAWA CHHAWDI
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div>
+
+        <h1>
+            Welcome To <span>DJ Mahadev</span>
+        </h1>
+
+        <p>
+            Make your special occasions unforgettable.
+            Book your DJ for Mandha, Barat and other events.
+        </p>
+
+        <div class="hero-badge">
+            BOOKING OPEN 2026+
+        </div>
+
+    </div>
+
+    <div class="hero-icon">
+        🎧
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<main class="dashboard">
+
+    <!-- INFORMATION CARDS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>DJ SERVICE</h3>
+            <p>DJ Mahadev</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>LOCATION</h3>
+            <p>Sarsawa Chhawdi</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>BOOKING</h3>
+            <p>Open 2026+</p>
+        </div>
+
+    </div>
+
+
+    <!-- BOOKING FORM -->
+
+    <section class="booking-panel">
+
+        <div class="panel-heading">
+
+            <h2>Book Your Event</h2>
+
+            <p>
+                Enter your details to reserve your DJ booking.
+            </p>
+
+        </div>
+
+
+        <form id="bookingForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Customer Name <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Enter your name"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Village</label>
+
+                    <input type="text"
+                           id="village"
+                           placeholder="Enter your village">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>City</label>
+
+                    <input type="text"
+                           id="city"
+                           placeholder="Enter your city">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number <span class="required">*</span>
+                    </label>
+
+                    <input type="tel"
+                           id="phoneNumber"
+                           placeholder="Enter phone number"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Alternate Phone
+                        <span class="optional">(Optional)</span>
+                    </label>
+
+                    <input type="tel"
+                           id="alternatePhone"
+                           placeholder="Enter alternate number">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Mandha Date</label>
+
+                    <input type="date"
+                           id="mandhaDate">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Barat Date</label>
+
+                    <input type="date"
+                           id="baratDate">
+
+                </div>
+
+            </div>
+
+
+            <button type="submit"
+                    class="submit-btn"
+                    id="submitBtn">
+
+                Book Your DJ Now
+
+            </button>
+
+        </form>
+
+
+        <!-- RESULT -->
+
+        <div id="result"></div>
+
+
+        <!-- ANOTHER BOOKING -->
+
+        <button class="another-btn"
+                id="anotherBooking"
+                type="button"
+                onclick="resetBooking()">
+
+            + Another Booking
+
+        </button>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    © 2026 DJ Mahadev Sarsawa Chhawdi.
+    All Rights Reserved.
+
+</footer>
+
+
+<script>
+
+    const form = document.getElementById("bookingForm");
+
+    const result = document.getElementById("result");
+
+    const anotherBooking =
+        document.getElementById("anotherBooking");
+
+    const submitBtn = document.getElementById("submitBtn");
+
+
+    // Current date restriction
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+
+    const day = String(today.getDate()).padStart(2, "0");
+
+    const minimumDate = `${Math.max(year, 2026)}-${month}-${day}`;
+
+    // If year is before 2026, allow dates from 2026-01-01.
+    const minDate = year < 2026 ? "2026-01-01" : minimumDate;
+
+    document.getElementById("mandhaDate").min = minDate;
+
+    document.getElementById("baratDate").min = minDate;
+
+
+    // Submit booking
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const bookingData = {
+
+            name: document.getElementById("name").value,
+
+            village: document.getElementById("village").value,
+
+            city: document.getElementById("city").value,
+
+            phoneNumber:
+            document.getElementById("phoneNumber").value,
+
+            alternatePhone:
+                document.getElementById("alternatePhone").value || null,
+
+            mandhaDate:
+                document.getElementById("mandhaDate").value || null,
+
+            baratDate:
+                document.getElementById("baratDate").value || null
+
+        };
+
+
+        if (
+            (bookingData.mandhaDate &&
+                bookingData.mandhaDate < minDate) ||
+
+            (bookingData.baratDate &&
+                bookingData.baratDate < minDate)
+        ) {
+
+            result.className = "failed";
+
+            result.innerHTML = `
+            <h2>✗ Booking Failed!</h2>
+            <p>Please select a valid future date.</p>
+        `;
+
+            anotherBooking.style.display = "block";
+
+            return;
+
+        }
+
+
+        result.className = "";
+
+        result.style.display = "none";
+
+        anotherBooking.style.display = "none";
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerText = "Processing Booking...";
+
+
+        try {
+
+            const response = await fetch(
+                "/Api/contro/registerDj",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(bookingData)
+
+                }
+            );
+
+
+            const data = await response.json().catch(() => null);
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Your booking was not successful. Please try again."
+                );
+
+            }
+
+
+            result.className = "success";
+
+            result.innerHTML = `
+
+            <h2>✓ Booking Successful!</h2>
+
+            <p>Your DJ booking has been saved successfully.</p>
+
+            <div class="booking-details">
+
+                <b>Booking ID:</b> ${data.id}<br>
+
+                <b>Name:</b> ${data.name}<br>
+
+                <b>Phone:</b> ${data.phoneNumber || "-"}<br>
+
+                <b>Alternate Phone:</b>
+                ${data.alternatePhone || "-"}<br>
+
+                <b>Village:</b> ${data.village || "-"}<br>
+
+                <b>City:</b> ${data.city || "-"}<br>
+
+                <b>Mandha Date:</b> ${data.mandhaDate || "-"}<br>
+
+                <b>Barat Date:</b> ${data.baratDate || "-"}
+
+            </div>
+
+        `;
+
+
+            form.style.display = "none";
+
+            anotherBooking.style.display = "block";
+
+
+        } catch (error) {
+
+            result.className = "failed";
+
+            result.innerHTML = `
+
+            <h2>✗ Booking Failed!</h2>
+
+            <p>${error.message}</p>
+
+            <p>Please try again.</p>
+
+        `;
+
+            anotherBooking.style.display = "block";
+
+        } finally {
+
+            submitBtn.disabled = false;
+
+            submitBtn.innerText = "Book Your DJ Now";
+
+        }
+
+    });
+
+
+    // Another booking
+
+    function resetBooking() {
+
+        form.reset();
+
+        form.style.display = "block";
+
+        result.className = "";
+
+        result.style.display = "none";
+
+        anotherBooking.style.display = "none";
+
+    }
+
+</script>
+
+</body>
+</html>
