@@ -5,7 +5,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>DJ Mahadev Sarsawa Chhawdi - Booking</title>
 
     <style>
@@ -32,7 +31,6 @@
         header h1 {
             color: #d4af37;
             font-size: 30px;
-            letter-spacing: 1px;
         }
 
         header p {
@@ -48,17 +46,14 @@
             padding: 25px 15px;
         }
 
-        /* Language Cards */
-
         .language-section {
             text-align: center;
-            margin: 5px auto 25px;
+            margin-bottom: 25px;
         }
 
         .language-section h3 {
             color: #d4af37;
             margin-bottom: 15px;
-            font-size: 19px;
         }
 
         .language-options {
@@ -75,12 +70,10 @@
             padding: 15px 10px;
             border-radius: 12px;
             cursor: pointer;
-            transition: 0.3s;
         }
 
         .language-card h3 {
             color: white;
-            font-size: 18px;
             margin: 0;
         }
 
@@ -90,21 +83,18 @@
             margin-top: 6px;
         }
 
-        .language-card:hover,
-        .language-card.active {
+        .language-card.active,
+        .language-card:hover {
             background: linear-gradient(135deg, #d4af37, #a87912);
             color: #111;
-            transform: translateY(-3px);
         }
 
-        .language-card:hover h3,
         .language-card.active h3,
-        .language-card:hover p,
-        .language-card.active p {
+        .language-card.active p,
+        .language-card:hover h3,
+        .language-card:hover p {
             color: #111;
         }
-
-        /* Hero */
 
         .hero {
             background: linear-gradient(135deg, #172554, #111827);
@@ -158,9 +148,8 @@
             text-align: left;
         }
 
-        /* Information Cards */
-
-        .info-grid {
+        .info-grid,
+        .owner-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 18px;
@@ -185,20 +174,10 @@
             line-height: 1.6;
         }
 
-        /* Owner Cards */
-
         .owner-heading {
             text-align: center;
             color: #d4af37;
             margin: 25px 0 18px;
-            font-size: 24px;
-        }
-
-        .owner-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
         }
 
         .owner-card {
@@ -207,24 +186,6 @@
             border-radius: 15px;
             padding: 25px 15px;
             text-align: center;
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .owner-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: #d4af37;
-        }
-
-        .owner-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 22px rgba(212, 175, 55, 0.2);
         }
 
         .owner-avatar {
@@ -242,7 +203,6 @@
         }
 
         .owner-card h3 {
-            color: #fff;
             margin-bottom: 8px;
         }
 
@@ -254,20 +214,17 @@
 
         .owner-phone {
             display: inline-block;
-            color: #fff;
+            color: white;
             text-decoration: none;
             border: 1px solid #d4af37;
             padding: 10px 17px;
             border-radius: 8px;
-            transition: 0.3s;
         }
 
         .owner-phone:hover {
             background: #d4af37;
             color: #111;
         }
-
-        /* Booking Form */
 
         .booking-section {
             background: linear-gradient(135deg, #172554, #111827);
@@ -293,10 +250,6 @@
             flex-direction: column;
         }
 
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
         label {
             margin-bottom: 8px;
             color: #eee;
@@ -312,6 +265,7 @@
             color: white;
             outline: none;
             width: 100%;
+            font-size: 14px;
         }
 
         input:focus,
@@ -321,6 +275,51 @@
 
         input::placeholder {
             color: #999;
+        }
+
+        /* DATE PICKER WITH CALENDAR ICON */
+
+        .date-input-wrapper {
+            display: flex;
+            align-items: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .date-input-wrapper input {
+            width: 100%;
+            padding-right: 48px;
+            cursor: pointer;
+            color-scheme: dark;
+            min-height: 46px;
+        }
+
+        .calendar-button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 36px;
+            border: none;
+            border-radius: 6px;
+            background: #d4af37;
+            color: #111;
+            font-size: 21px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calendar-button:hover {
+            background: #f3cc54;
+        }
+
+        .date-note {
+            font-size: 12px;
+            color: #d4af37;
+            margin-top: 7px;
         }
 
         .submit-button {
@@ -334,19 +333,12 @@
             border: none;
             border-radius: 8px;
             cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .submit-button:hover {
-            transform: translateY(-2px);
         }
 
         .submit-button:disabled {
             opacity: 0.6;
             cursor: not-allowed;
         }
-
-        /* Success */
 
         .success-section {
             display: none;
@@ -382,6 +374,7 @@
             border-radius: 10px;
             margin: 20px 0;
             line-height: 1.9;
+            overflow-wrap: anywhere;
         }
 
         .another-button {
@@ -399,7 +392,6 @@
             color: #ff8a8a;
             text-align: center;
             margin-top: 15px;
-            line-height: 1.5;
         }
 
         footer {
@@ -445,84 +437,61 @@
 
 <div class="container">
 
-    <!-- Language Selection -->
-
     <div class="language-section">
+
         <h3 id="languageTitle">Choose Your Language</h3>
 
         <div class="language-options">
 
-            <button type="button"
-                    class="language-card active"
-                    id="englishButton"
-                    onclick="changeLanguage('en')">
-
+            <button type="button" class="language-card active"
+                    id="englishButton" onclick="changeLanguage('en')">
                 <h3>English</h3>
                 <p>Select English</p>
-
             </button>
 
-            <button type="button"
-                    class="language-card"
-                    id="hindiButton"
-                    onclick="changeLanguage('hi')">
-
+            <button type="button" class="language-card"
+                    id="hindiButton" onclick="changeLanguage('hi')">
                 <h3>हिंदी</h3>
                 <p>हिंदी चुनें</p>
-
             </button>
 
         </div>
     </div>
-
-    <!-- Hero Section -->
 
     <section class="hero">
 
         <h2 id="welcomeTitle">Welcome to DJ Mahadev</h2>
 
         <p id="welcomeText">
-            Make your special occasions unforgettable with
-            amazing music, powerful sound and an energetic DJ experience.
+            Make your special occasions unforgettable with amazing music,
+            powerful sound and an energetic DJ experience.
         </p>
 
-        <img
-                src="/%20images/dark-music-background-with-playing-dj-photo.jpg"
-                alt="DJ Mahadev Sarsawa Chhawdi"
-                class="dj-image"
-                onerror="this.alt='DJ photo not found. Please check the image path.'">
+        <img src="/images/dark-music-background-with-playing-dj-photo.jpg"
+             alt="DJ Mahadev Sarsawa Chhawdi"
+             class="dj-image">
 
-        <button class="description-button"
-                id="descriptionButton"
-                onclick="toggleDescription()">
+        <button type="button" class="description-button"
+                id="descriptionButton" onclick="toggleDescription()">
             View DJ Description
         </button>
 
         <div class="description-box" id="descriptionBox">
-
             <p id="descriptionText">
                 DJ Mahadev Sarsawa Chhawdi is here to make your celebrations
                 more special and memorable. Enjoy energetic music, powerful
                 sound and an exciting atmosphere for weddings, Barat,
                 Mandha and other special occasions.
-
-                We aim to provide an enjoyable musical experience
-                and make every celebration memorable.
             </p>
-
         </div>
 
     </section>
-
-    <!-- Information Cards -->
 
     <div class="info-grid">
 
         <div class="info-card">
             <h3 id="serviceTitle">Our Services</h3>
-            <p id="serviceText">
-                Wedding, Barat, Mandha and Special Events
-            </p>
+            <p id="serviceText">Wedding, Barat, Mandha and Special Events</p>
         </div>
 
         <div class="info-card">
@@ -532,49 +501,25 @@
 
     </div>
 
-    <!-- Owner Details -->
-
-    <h2 class="owner-heading" id="ownerHeading">
-        Contact Our Owners
-    </h2>
+    <h2 class="owner-heading" id="ownerHeading">Contact Our Owners</h2>
 
     <div class="owner-grid">
 
         <div class="owner-card">
-
             <div class="owner-avatar">A</div>
-
             <h3>Ankit Kumar</h3>
-
-            <p class="owner-role" id="ownerRole1">
-                DJ Owner
-            </p>
-
-            <a href="tel:9720704280" class="owner-phone">
-                ☎ 9720704280
-            </a>
-
+            <p class="owner-role" id="ownerRole1">DJ Owner</p>
+            <a href="tel:9720704280" class="owner-phone">☎ 9720704280</a>
         </div>
 
         <div class="owner-card">
-
             <div class="owner-avatar">J</div>
-
             <h3>Jagpal Kumar</h3>
-
-            <p class="owner-role" id="ownerRole2">
-                DJ Owner
-            </p>
-
-            <a href="tel:9627476754" class="owner-phone">
-                ☎ 9627476754
-            </a>
-
+            <p class="owner-role" id="ownerRole2">DJ Owner</p>
+            <a href="tel:9627476754" class="owner-phone">☎ 9627476754</a>
         </div>
 
     </div>
-
-    <!-- Booking Form -->
 
     <section class="booking-section" id="bookingSection">
 
@@ -585,44 +530,21 @@
             <div class="form-grid">
 
                 <div class="form-group">
-
-                    <label for="customerName" id="nameLabel">
-                        Customer Name *
-                    </label>
-
-                    <input
-                            type="text"
-                            id="customerName"
-                            placeholder="Enter your full name"
-                            required>
-
+                    <label for="customerName" id="nameLabel">Customer Name *</label>
+                    <input type="text" id="customerName"
+                           placeholder="Enter your full name" required>
                 </div>
 
                 <div class="form-group">
-
-                    <label for="village" id="villageLabel">
-                        Village
-                    </label>
-
-                    <input
-                            type="text"
-                            id="village"
-                            placeholder="Enter your village">
-
+                    <label for="village" id="villageLabel">Village</label>
+                    <input type="text" id="village"
+                           placeholder="Enter your village">
                 </div>
 
                 <div class="form-group">
-
-                    <label for="city" id="cityLabel">
-                        City / Location *
-                    </label>
-
+                    <label for="city" id="cityLabel">City / Location *</label>
                     <select id="city" required>
-
-                        <option value="" id="cityPlaceholder">
-                            Select City / Location
-                        </option>
-
+                        <option value="" id="cityPlaceholder">Select City / Location</option>
                         <option value="Saharanpur">Saharanpur</option>
                         <option value="Shamli">Shamli</option>
                         <option value="Meerut">Meerut</option>
@@ -631,77 +553,79 @@
                         <option value="Yamunanagar">Yamunanagar</option>
                         <option value="Ambala">Ambala</option>
                         <option value="Chandigarh">Chandigarh</option>
-
                     </select>
-
                 </div>
 
                 <div class="form-group">
-
-                    <label for="phoneNumber" id="phoneLabel">
-                        Phone Number *
-                    </label>
-
-                    <input
-                            type="tel"
-                            id="phoneNumber"
-                            placeholder="Enter 10 digit mobile number"
-                            maxlength="10"
-                            pattern="[0-9]{10}"
-                            inputmode="numeric"
-                            required>
-
+                    <label for="phoneNumber" id="phoneLabel">Phone Number *</label>
+                    <input type="tel" id="phoneNumber"
+                           placeholder="Enter 10 digit mobile number"
+                           maxlength="10" pattern="[0-9]{10}"
+                           inputmode="numeric" required>
                 </div>
 
                 <div class="form-group">
-
-                    <label for="alternatePhone" id="alternateLabel">
-                        Alternate Phone Number
-                    </label>
-
-                    <input
-                            type="tel"
-                            id="alternatePhone"
-                            placeholder="Enter alternate number"
-                            maxlength="10"
-                            pattern="[0-9]{10}"
-                            inputmode="numeric">
-
+                    <label for="alternatePhone" id="alternateLabel">Alternate Phone Number</label>
+                    <input type="tel" id="alternatePhone"
+                           placeholder="Enter alternate number"
+                           maxlength="10" pattern="[0-9]{10}"
+                           inputmode="numeric">
                 </div>
+
+                <!-- MANDHA DATE WITH CALENDAR ICON -->
 
                 <div class="form-group">
 
-                    <label for="mandhaDate" id="mandhaLabel">
-                        Mandha Date
-                    </label>
+                    <label for="mandhaDate" id="mandhaLabel">Mandha Date</label>
 
-                    <input
-                            type="date"
-                            id="mandhaDate">
+                    <div class="date-input-wrapper">
+
+                        <input type="date" id="mandhaDate" name="mandhaDate">
+
+                        <button type="button"
+                                class="calendar-button"
+                                aria-label="Choose Mandha date"
+                                onclick="openCalendar('mandhaDate')">
+                            📅
+                        </button>
+
+                    </div>
+
+                    <small class="date-note" id="mandhaNote">
+                        Click the calendar icon to select date.
+                    </small>
 
                 </div>
 
+                <!-- BARAT DATE WITH CALENDAR ICON -->
+
                 <div class="form-group">
 
-                    <label for="baratDate" id="baratLabel">
-                        Barat Date
-                    </label>
+                    <label for="baratDate" id="baratLabel">Barat Date</label>
 
-                    <input
-                            type="date"
-                            id="baratDate">
+                    <div class="date-input-wrapper">
+
+                        <input type="date" id="baratDate" name="baratDate">
+
+                        <button type="button"
+                                class="calendar-button"
+                                aria-label="Choose Barat date"
+                                onclick="openCalendar('baratDate')">
+                            📅
+                        </button>
+
+                    </div>
+
+                    <small class="date-note" id="baratNote">
+                        Click the calendar icon to select date.
+                    </small>
 
                 </div>
 
             </div>
 
-            <button
-                    type="submit"
-                    class="submit-button"
-                    id="submitButton">
-
+            <button type="submit" class="submit-button" id="submitButton">
                 Submit Booking
-
             </button>
 
             <p class="error-message" id="errorMessage"></p>
@@ -710,15 +634,11 @@
 
     </section>
 
-    <!-- Success Section -->
-
     <section class="success-section" id="successSection">
 
         <div class="success-icon">✓</div>
 
-        <h2 id="successHeading">
-            Booking Request Submitted Successfully!
-        </h2>
+        <h2 id="successHeading">Booking Request Submitted Successfully!</h2>
 
         <p id="successMessage">
             Thank you for choosing DJ Mahadev Sarsawa Chhawdi.
@@ -732,12 +652,9 @@
 
         <div class="booking-details" id="bookingDetails"></div>
 
-        <button class="another-button"
-                id="anotherButton"
-                onclick="anotherBooking()">
-
+        <button type="button" class="another-button"
+                id="anotherButton" onclick="anotherBooking()">
             Make Another Booking
-
         </button>
 
     </section>
@@ -757,51 +674,35 @@
         en: {
             headerTagline: "YOUR CELEBRATION, OUR MUSIC",
             languageTitle: "Choose Your Language",
-
             welcomeTitle: "Welcome to DJ Mahadev",
             welcomeText: "Make your special occasions unforgettable with amazing music, powerful sound and an energetic DJ experience.",
-
             descriptionButton: "View DJ Description",
             hideDescription: "Hide DJ Description",
-
-            descriptionText: "DJ Mahadev Sarsawa Chhawdi is here to make your celebrations more special and memorable. Enjoy energetic music, powerful sound and an exciting atmosphere for weddings, Barat, Mandha and other special occasions. We aim to provide an enjoyable musical experience and make every celebration memorable.",
-
+            descriptionText: "DJ Mahadev Sarsawa Chhawdi is here to make your celebrations more special and memorable. Enjoy energetic music, powerful sound and an exciting atmosphere for weddings, Barat, Mandha and other special occasions.",
             serviceTitle: "Our Services",
             serviceText: "Wedding, Barat, Mandha and Special Events",
-
             locationTitle: "Our Location",
-
             ownerHeading: "Contact Our Owners",
             ownerRole: "DJ Owner",
-
             bookingHeading: "Book DJ Mahadev",
-
             nameLabel: "Customer Name *",
             namePlaceholder: "Enter your full name",
-
             villageLabel: "Village",
             villagePlaceholder: "Enter your village",
-
             cityLabel: "City / Location *",
             cityPlaceholder: "Select City / Location",
-
             phoneLabel: "Phone Number *",
             phonePlaceholder: "Enter 10 digit mobile number",
-
             alternateLabel: "Alternate Phone Number",
             alternatePlaceholder: "Enter alternate number",
-
             mandhaLabel: "Mandha Date",
             baratLabel: "Barat Date",
-
+            dateNote: "Click the calendar icon to select date.",
             submitButton: "Submit Booking",
-
             successHeading: "Booking Request Submitted Successfully!",
             successMessage: "Thank you for choosing DJ Mahadev Sarsawa Chhawdi. Your booking request has been received successfully.",
             ownerCallMessage: "Our owner will contact you within 24 hours to discuss your booking details and confirmation.",
-
             anotherButton: "Make Another Booking",
-
             customer: "Customer",
             village: "Village",
             city: "City / Location",
@@ -810,59 +711,43 @@
             mandha: "Mandha Date",
             barat: "Barat Date",
             notProvided: "Not Provided",
-
             error: "Something went wrong. Please try again.",
-            networkError: "Unable to connect to the server. Please check your internet or server connection."
+            networkError: "Unable to connect to the server. Please check your internet or server connection.",
+            pastDateError: "Past dates are not allowed. Please select today or a future date."
         },
 
         hi: {
             headerTagline: "आपका उत्सव, हमारा संगीत",
             languageTitle: "अपनी भाषा चुनें",
-
             welcomeTitle: "DJ महादेव में आपका स्वागत है",
             welcomeText: "शानदार संगीत, दमदार साउंड और बेहतरीन DJ अनुभव के साथ अपने खास पलों को यादगार बनाएं।",
-
             descriptionButton: "DJ का विवरण देखें",
             hideDescription: "DJ का विवरण छिपाएं",
-
-            descriptionText: "DJ महादेव सरसावा छावड़ी आपके खास समारोहों को यादगार बनाने के लिए तैयार है। शादी, बारात, मंडा और अन्य विशेष अवसरों पर शानदार संगीत, दमदार साउंड और बेहतरीन माहौल का आनंद लें। हमारा उद्देश्य आपके हर उत्सव को यादगार बनाना है।",
-
+            descriptionText: "DJ महादेव सरसावा छावड़ी आपके खास समारोहों को यादगार बनाने के लिए तैयार है। शादी, बारात, मंडा और अन्य विशेष अवसरों पर शानदार संगीत और दमदार साउंड का आनंद लें।",
             serviceTitle: "हमारी सेवाएं",
             serviceText: "शादी, बारात, मंडा और विशेष कार्यक्रम",
-
             locationTitle: "हमारा स्थान",
-
             ownerHeading: "हमारे मालिकों से संपर्क करें",
             ownerRole: "DJ मालिक",
-
             bookingHeading: "DJ महादेव की बुकिंग करें",
-
             nameLabel: "ग्राहक का नाम *",
             namePlaceholder: "अपना पूरा नाम लिखें",
-
             villageLabel: "गांव",
             villagePlaceholder: "अपने गांव का नाम लिखें",
-
             cityLabel: "शहर / स्थान *",
             cityPlaceholder: "शहर / स्थान चुनें",
-
             phoneLabel: "मोबाइल नंबर *",
             phonePlaceholder: "10 अंकों का मोबाइल नंबर लिखें",
-
             alternateLabel: "वैकल्पिक मोबाइल नंबर",
             alternatePlaceholder: "दूसरा मोबाइल नंबर लिखें",
-
             mandhaLabel: "मंडा की तारीख",
             baratLabel: "बारात की तारीख",
-
+            dateNote: "तारीख चुनने के लिए कैलेंडर आइकन पर क्लिक करें।",
             submitButton: "बुकिंग सबमिट करें",
-
             successHeading: "आपकी बुकिंग सफलतापूर्वक प्राप्त हुई!",
             successMessage: "DJ महादेव सरसावा छावड़ी को चुनने के लिए धन्यवाद। आपका बुकिंग अनुरोध सफलतापूर्वक प्राप्त हो गया है।",
             ownerCallMessage: "बुकिंग की जानकारी और पुष्टि के लिए हमारे मालिक 24 घंटे के अंदर आपसे फोन पर संपर्क करेंगे।",
-
             anotherButton: "दूसरी बुकिंग करें",
-
             customer: "ग्राहक",
             village: "गांव",
             city: "शहर / स्थान",
@@ -871,9 +756,9 @@
             mandha: "मंडा की तारीख",
             barat: "बारात की तारीख",
             notProvided: "नहीं दिया गया",
-
             error: "कुछ गलत हो गया। कृपया दोबारा कोशिश करें।",
-            networkError: "सर्वर से संपर्क नहीं हो पाया। कृपया सर्वर कनेक्शन जांचें।"
+            networkError: "सर्वर से संपर्क नहीं हो पाया। कृपया सर्वर कनेक्शन जांचें।",
+            pastDateError: "पुरानी तारीख की अनुमति नहीं है। कृपया आज या आने वाली तारीख चुनें।"
         }
 
     };
@@ -886,39 +771,19 @@
 
         document.documentElement.lang = language;
 
-        document.getElementById("englishButton").classList.toggle(
-            "active", language === "en"
-        );
+        document.getElementById("englishButton").classList.toggle("active", language === "en");
+        document.getElementById("hindiButton").classList.toggle("active", language === "hi");
 
-        document.getElementById("hindiButton").classList.toggle(
-            "active", language === "hi"
-        );
-
-        const textIds = [
-            "headerTagline",
-            "languageTitle",
-            "welcomeTitle",
-            "welcomeText",
-            "serviceTitle",
-            "serviceText",
-            "locationTitle",
-            "ownerHeading",
-            "bookingHeading",
-            "nameLabel",
-            "villageLabel",
-            "cityLabel",
-            "phoneLabel",
-            "alternateLabel",
-            "mandhaLabel",
-            "baratLabel",
-            "submitButton",
-            "successHeading",
-            "successMessage",
-            "ownerCallMessage",
-            "anotherButton"
+        const ids = [
+            "headerTagline", "languageTitle", "welcomeTitle", "welcomeText",
+            "serviceTitle", "serviceText", "locationTitle", "ownerHeading",
+            "bookingHeading", "nameLabel", "villageLabel", "cityLabel",
+            "phoneLabel", "alternateLabel", "mandhaLabel", "baratLabel",
+            "submitButton", "successHeading", "successMessage",
+            "ownerCallMessage", "anotherButton"
         ];
 
-        textIds.forEach(id => {
+        ids.forEach(id => {
             document.getElementById(id).textContent = t[id];
         });
 
@@ -929,24 +794,16 @@
         document.getElementById("village").placeholder = t.villagePlaceholder;
         document.getElementById("phoneNumber").placeholder = t.phonePlaceholder;
         document.getElementById("alternatePhone").placeholder = t.alternatePlaceholder;
-
         document.getElementById("cityPlaceholder").textContent = t.cityPlaceholder;
 
-        const descriptionButton = document.getElementById("descriptionButton");
+        document.getElementById("mandhaNote").textContent = t.dateNote;
+        document.getElementById("baratNote").textContent = t.dateNote;
+        document.getElementById("descriptionText").textContent = t.descriptionText;
 
-        descriptionButton.textContent =
-            document.getElementById("descriptionBox").style.display === "block"
-                ? t.hideDescription
-                : t.descriptionButton;
+        const box = document.getElementById("descriptionBox");
 
-        document.getElementById("descriptionText").textContent =
-            t.descriptionText;
-
-        const error = document.getElementById("errorMessage");
-
-        if (error.style.display === "block") {
-            error.textContent = t.error;
-        }
+        document.getElementById("descriptionButton").textContent =
+            box.style.display === "block" ? t.hideDescription : t.descriptionButton;
 
     }
 
@@ -956,37 +813,105 @@
         const button = document.getElementById("descriptionButton");
 
         if (box.style.display === "block") {
-
             box.style.display = "none";
-
-            button.textContent =
-                translations[currentLanguage].descriptionButton;
-
+            button.textContent = translations[currentLanguage].descriptionButton;
         } else {
-
             box.style.display = "block";
-
-            button.textContent =
-                translations[currentLanguage].hideDescription;
-
+            button.textContent = translations[currentLanguage].hideDescription;
         }
 
     }
 
-    // Set minimum booking date to today
+    // Open calendar when calendar icon is clicked.
 
-    const today = new Date();
+    function openCalendar(inputId) {
 
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
+        const dateInput = document.getElementById(inputId);
 
-    const minimumDate = `${year}-${month}-${day}`;
+        if (typeof dateInput.showPicker === "function") {
+            dateInput.showPicker();
+        } else {
+            dateInput.focus();
+            dateInput.click();
+        }
 
-    document.getElementById("mandhaDate").min = minimumDate;
-    document.getElementById("baratDate").min = minimumDate;
+    }
 
-    // Allow only numeric phone input
+    // Get today's date.
+
+    function getTodayDate() {
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+
+    }
+
+    // Prevent selecting previous dates.
+
+    function setMinimumBookingDate() {
+
+        const minimumDate = getTodayDate();
+
+        document.getElementById("mandhaDate").min = minimumDate;
+        document.getElementById("baratDate").min = minimumDate;
+
+    }
+
+    function validateBookingDates() {
+
+        const minimumDate = getTodayDate();
+
+        const mandhaDate = document.getElementById("mandhaDate");
+        const baratDate = document.getElementById("baratDate");
+
+        if (mandhaDate.value && mandhaDate.value < minimumDate) {
+            mandhaDate.value = "";
+            showError(translations[currentLanguage].pastDateError);
+            return false;
+        }
+
+        if (baratDate.value && baratDate.value < minimumDate) {
+            baratDate.value = "";
+            showError(translations[currentLanguage].pastDateError);
+            return false;
+        }
+
+        return true;
+
+    }
+
+    function showError(message) {
+
+        const error = document.getElementById("errorMessage");
+
+        error.textContent = message;
+        error.style.display = "block";
+
+    }
+
+    function hideError() {
+
+        const error = document.getElementById("errorMessage");
+
+        error.textContent = "";
+        error.style.display = "none";
+
+    }
+
+    document.getElementById("mandhaDate").addEventListener("change", function () {
+        hideError();
+        validateBookingDates();
+    });
+
+    document.getElementById("baratDate").addEventListener("change", function () {
+        hideError();
+        validateBookingDates();
+    });
 
     document.getElementById("phoneNumber").addEventListener("input", function () {
         this.value = this.value.replace(/\D/g, "").slice(0, 10);
@@ -996,56 +921,67 @@
         this.value = this.value.replace(/\D/g, "").slice(0, 10);
     });
 
-    // Booking Submit
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function (character) {
+
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[character];
+
+        });
+
+    }
 
     document.getElementById("bookingForm").addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
-        const t = translations[currentLanguage];
+        hideError();
+
+        if (!validateBookingDates()) {
+            return;
+        }
 
         const submitButton = document.getElementById("submitButton");
-        const errorMessage = document.getElementById("errorMessage");
-
-        errorMessage.style.display = "none";
-
-        const name = document.getElementById("customerName").value.trim();
-        const village = document.getElementById("village").value.trim();
-        const city = document.getElementById("city").value;
-        const phoneNumber = document.getElementById("phoneNumber").value.trim();
-        const alternatePhone = document.getElementById("alternatePhone").value.trim();
-
-        const mandhaDate = document.getElementById("mandhaDate").value;
-        const baratDate = document.getElementById("baratDate").value;
-
-        if (phoneNumber.length !== 10) {
-            errorMessage.textContent = t.error;
-            errorMessage.style.display = "block";
-            return;
-        }
-
-        if (alternatePhone !== "" && alternatePhone.length !== 10) {
-            errorMessage.textContent = t.error;
-            errorMessage.style.display = "block";
-            return;
-        }
 
         const bookingData = {
 
-            name: name,
-            village: village,
-            city: city,
-            phoneNumber: phoneNumber,
-            alternatePhone: alternatePhone,
-            mandhaDate: mandhaDate || null,
-            baratDate: baratDate || null
+            name: document.getElementById("customerName").value.trim(),
+            village: document.getElementById("village").value.trim(),
+            city: document.getElementById("city").value,
+            phoneNumber: document.getElementById("phoneNumber").value.trim(),
+            alternatePhone: document.getElementById("alternatePhone").value.trim(),
+            mandhaDate: document.getElementById("mandhaDate").value,
+            baratDate: document.getElementById("baratDate").value
 
         };
 
-        submitButton.disabled = true;
+        if (!/^[0-9]{10}$/.test(bookingData.phoneNumber)) {
+            showError(currentLanguage === "hi"
+                ? "कृपया सही 10 अंकों का मोबाइल नंबर लिखें।"
+                : "Please enter a valid 10-digit mobile number.");
+            return;
+        }
 
-        submitButton.textContent =
-            currentLanguage === "en" ? "Submitting..." : "सबमिट हो रहा है...";
+        if (bookingData.alternatePhone &&
+            !/^[0-9]{10}$/.test(bookingData.alternatePhone)) {
+            showError(currentLanguage === "hi"
+                ? "कृपया सही वैकल्पिक मोबाइल नंबर लिखें।"
+                : "Please enter a valid alternate 10-digit mobile number.");
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = currentLanguage === "hi"
+            ? "कृपया प्रतीक्षा करें..."
+            : "Please Wait...";
 
         try {
 
@@ -1062,94 +998,73 @@
             });
 
             if (!response.ok) {
-                throw new Error("Server error: " + response.status);
+                throw new Error("Server error");
             }
 
             const result = await response.json();
 
-            if (!result || result.id == null) {
-                throw new Error("Invalid server response");
+            if (result.id != null) {
+                showBookingSuccess(bookingData);
+            } else {
+                showError(translations[currentLanguage].error);
             }
-
-            // Show successful booking
-
-            document.getElementById("bookingSection").style.display = "none";
-
-            const successSection = document.getElementById("successSection");
-
-            successSection.style.display = "block";
-
-            document.getElementById("bookingDetails").innerHTML = `
-                <strong>${t.customer}:</strong> ${escapeHTML(name)}<br>
-                <strong>${t.village}:</strong> ${escapeHTML(village || t.notProvided)}<br>
-                <strong>${t.city}:</strong> ${escapeHTML(city)}<br>
-                <strong>${t.phone}:</strong> ${escapeHTML(phoneNumber)}<br>
-                <strong>${t.alternate}:</strong> ${escapeHTML(alternatePhone || t.notProvided)}<br>
-                <strong>${t.mandha}:</strong> ${escapeHTML(mandhaDate || t.notProvided)}<br>
-                <strong>${t.barat}:</strong> ${escapeHTML(baratDate || t.notProvided)}
-            `;
-
-            window.scrollTo({
-                top: successSection.offsetTop - 20,
-                behavior: "smooth"
-            });
 
         } catch (error) {
 
-            console.error("Booking Error:", error);
-
-            errorMessage.textContent =
-                error instanceof TypeError ? t.networkError : t.error;
-
-            errorMessage.style.display = "block";
+            console.error("Booking error:", error);
+            showError(translations[currentLanguage].networkError);
 
         } finally {
 
             submitButton.disabled = false;
-            submitButton.textContent = t.submitButton;
+            submitButton.textContent = translations[currentLanguage].submitButton;
 
         }
 
     });
 
-    // Safe display of customer input
+    function showBookingSuccess(data) {
 
-    function escapeHTML(value) {
+        const t = translations[currentLanguage];
 
-        return String(value).replace(/[&<>"']/g, function (character) {
+        document.getElementById("bookingDetails").innerHTML = `
+            <strong>${escapeHTML(t.customer)}:</strong> ${escapeHTML(data.name)}<br>
+            <strong>${escapeHTML(t.village)}:</strong> ${escapeHTML(data.village || t.notProvided)}<br>
+            <strong>${escapeHTML(t.city)}:</strong> ${escapeHTML(data.city)}<br>
+            <strong>${escapeHTML(t.phone)}:</strong> ${escapeHTML(data.phoneNumber)}<br>
+            <strong>${escapeHTML(t.alternate)}:</strong> ${escapeHTML(data.alternatePhone || t.notProvided)}<br>
+            <strong>${escapeHTML(t.mandha)}:</strong> ${escapeHTML(data.mandhaDate || t.notProvided)}<br>
+            <strong>${escapeHTML(t.barat)}:</strong> ${escapeHTML(data.baratDate || t.notProvided)}
+        `;
 
-            const entities = {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            };
+        document.getElementById("bookingSection").style.display = "none";
+        document.getElementById("successSection").style.display = "block";
 
-            return entities[character];
-
+        document.getElementById("successSection").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
         });
 
     }
-
-    // Another Booking
 
     function anotherBooking() {
 
         document.getElementById("bookingForm").reset();
 
-        document.getElementById("successSection").style.display = "none";
+        hideError();
+        setMinimumBookingDate();
 
+        document.getElementById("successSection").style.display = "none";
         document.getElementById("bookingSection").style.display = "block";
 
-        document.getElementById("errorMessage").style.display = "none";
-
-        window.scrollTo({
-            top: document.getElementById("bookingSection").offsetTop - 20,
-            behavior: "smooth"
+        document.getElementById("bookingSection").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
         });
 
     }
+
+    setMinimumBookingDate();
 
 </script>
 

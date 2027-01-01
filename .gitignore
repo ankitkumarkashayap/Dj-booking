@@ -1,5 +1,7 @@
 HELP.md
 target/
+ankit-dj.mv.db
+ankit-dj.trace.db
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

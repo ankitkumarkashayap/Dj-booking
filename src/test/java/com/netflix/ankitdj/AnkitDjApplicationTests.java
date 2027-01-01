@@ -3,11 +3,9 @@ package com.netflix.ankitdj;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
-import com.netflix.ankitdj.registration.BookingRegistration;
-import com.netflix.ankitdj.registration.BookingRegistrationController;
-import com.netflix.ankitdj.registration.BookingRegistrationRepository;
-import com.netflix.ankitdj.registration.BookingRegistrationRequest;
-import java.time.LocalDate;
+import com.netflix.ankitdj.controller.BookingController;
+import com.netflix.ankitdj.entity.Booking;
+import com.netflix.ankitdj.repository.BookingRepo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,14 +13,20 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:ankitdjtest;DB_CLOSE_DELAY=-1;MODE=MySQL",
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=",
+        "spring.jpa.hibernate.ddl-auto=create-drop"
+})
 class AnkitDjApplicationTests {
 
     @Autowired
-    private BookingRegistrationController controller;
+    private BookingController controller;
 
     @Autowired
-    private BookingRegistrationRepository repository;
+    private BookingRepo repository;
 
     @BeforeEach
     void clearRegistrations() {
@@ -35,31 +39,30 @@ class AnkitDjApplicationTests {
 
     @Test
     void registersDjBookingRequest() {
-        BookingRegistrationRequest request = new BookingRegistrationRequest(
-                "Avery Smith", "avery@example.com", "5551234567", LocalDate.now().plusDays(10),
-                "Wedding", "Riverside Hall", 120, "Please bring a wireless microphone."
-        );
+        Booking booking = new Booking();
+        booking.setName("Avery Smith");
+        booking.setVillage("Sarsawa Chhawdi");
+        booking.setCity("Sarsawa");
+        booking.setPhoneNumber("5551234567");
 
-        ResponseEntity<?> response = controller.register(request);
+        ResponseEntity<?> response = controller.registerDj(booking);
 
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
-        BookingRegistration registration = assertInstanceOf(BookingRegistration.class, response.getBody());
-        assertEquals("Avery Smith", registration.getCustomerName());
-        assertEquals("PENDING", registration.getStatus());
+        Booking savedBooking = assertInstanceOf(Booking.class, response.getBody());
+        assertEquals("Avery Smith", savedBooking.getName());
         assertEquals(1, repository.count());
     }
 
     @Test
-    void rejectsInvalidBookingRequest() {
-        BookingRegistrationRequest request = new BookingRegistrationRequest(
-                "Avery Smith", "not-an-email", "5551234567", LocalDate.now().plusDays(10),
-                "Wedding", "Riverside Hall", 120, null
-        );
+    void persistsBookingDetails() {
+        Booking booking = new Booking();
+        booking.setName("Avery Smith");
+        booking.setPhoneNumber("5551234567");
 
-        ResponseEntity<?> response = controller.register(request);
+        Booking savedBooking = repository.save(booking);
 
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        assertEquals(0, repository.count());
+        assertEquals(1, repository.count());
+        assertEquals("5551234567", repository.findById(savedBooking.getId()).orElseThrow().getPhoneNumber());
     }
 
 }
